@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Dank Mono";
+  src: url("/fonts/DankMono-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dank Mono";
+  src: url("/fonts/DankMono-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Dank Mono";
+  src: url("/fonts/DankMono-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+    /* Islands tokens derived from the shadcn theme in :root below.
+       Paste a different shadcn palette into :root to recolor the whole app —
+       editor chrome and terminal included (they read these vars too). */
+    --color-canvas: var(--background);
+    --color-panel: var(--card);
+    --color-panel-hover: var(--accent);
+    --color-accent: var(--primary);
+    --color-err: var(--destructive);
+    --color-fg: var(--foreground);
+    --color-fg-dim: var(--muted-foreground);
+    --color-border-hi: var(--input);
+    --color-border-lo: var(--border);
+    /* extra tab shade + semantic accents with no shadcn slot */
+    --color-tab-inactive: #161619;
+    --color-ok: #73b00a;
+    --color-warn: #e8a33e;
+    --color-cyan: #2aacb8;
+    --color-magenta: #c77dbb;
+
+    /* Islands radii */
+    --radius-island: 24px;
+    --radius-widget: 14px;
+    --radius-input: 12px;
+    --radius-item: 6px;
+
+    --font-mono: "Dank Mono", "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: "Inter Variable", system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Islands Dark is a dark-only design: shadcn vars map straight to the palette */
+:root {
+    --background: #131217;
+    --foreground: #bcbec4;
+    --card: #181a1d;
+    --card-foreground: #bcbec4;
+    --popover: #181a1d;
+    --popover-foreground: #bcbec4;
+    --primary: #548af7;
+    --primary-foreground: #ffffff;
+    --secondary: #1e2124;
+    --secondary-foreground: #bcbec4;
+    --muted: #1e2124;
+    --muted-foreground: #7a7e85;
+    --accent: #1e2124;
+    --accent-foreground: #bcbec4;
+    --destructive: #f75464;
+    --border: #2b2d30;
+    --input: #3c3f41;
+    --ring: #548af7;
+    --radius: 14px;
+    --sidebar: #181a1d;
+    --sidebar-foreground: #bcbec4;
+    --sidebar-primary: #548af7;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #1e2124;
+    --sidebar-accent-foreground: #bcbec4;
+    --sidebar-border: #2b2d30;
+    --sidebar-ring: #548af7;
+
+    /* Editor (CodeMirror) — translucent overlays the flat palette can't express */
+    --cm-selection: rgba(84, 138, 247, 0.25);
+    --cm-active-line: rgba(255, 255, 255, 0.03);
+    --cm-bracket: rgba(84, 138, 247, 0.2);
+    --cm-bracket-outline: rgba(84, 138, 247, 0.4);
+    --cm-selection-match: rgba(42, 172, 184, 0.2);
+    --cm-search: rgba(232, 163, 62, 0.25);
+    --cm-search-outline: rgba(232, 163, 62, 0.4);
+    --cm-search-selected: rgba(232, 163, 62, 0.45);
+    --cm-autocomplete-selected: rgba(84, 138, 247, 0.2);
+
+    /* Syntax highlight palette */
+    --syntax-keyword: #cf8e6d;
+    --syntax-string: #6aab73;
+    --syntax-function: #56a8f5;
+    --syntax-type: var(--color-magenta);
+    --syntax-number: var(--color-cyan);
+    --syntax-comment: var(--color-fg-dim);
+    --syntax-tag: var(--color-warn);
+    --syntax-heading: #56a8f5;
+    --syntax-link: var(--color-accent);
+    --syntax-invalid: var(--color-err);
+
+    /* Terminal (xterm) — base 8 reuse the palette; brights are terminal-only */
+    --term-selection: rgba(84, 138, 247, 0.3);
+    --term-bright-black: #7a7e85;
+    --term-bright-red: #fa7a86;
+    --term-bright-green: #8fc63d;
+    --term-bright-yellow: #f0b862;
+    --term-bright-blue: #7ca6f9;
+    --term-bright-magenta: #d79ccf;
+    --term-bright-cyan: #54c2cc;
+    --term-bright-white: #ffffff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    @apply bg-canvas text-fg font-sans;
+    font-size: 13px;
+    user-select: none;
+    cursor: default;
+  }
+  /* Tailwind v4 dropped the default; restore pointer on interactive elements */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [role="menuitem"],
+  [role="option"],
+  label {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Floating island panel: glass edge (bright top/left) + soft drop shadow */
+.island {
+  background: var(--color-panel);
+  border-radius: var(--radius-island);
+  border: 1px solid var(--color-border-lo);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    inset 1px 0 0 rgb(255 255 255 / 0.03),
+    0 8px 24px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+}
+
+/* Pill scrollbars (WebView2 = Chromium) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3c3f41;
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4d50;
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* xterm viewport scrollbar matches */
+.xterm-viewport::-webkit-scrollbar {
+  width: 10px;
+}
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: #3c3f41;
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* VS Code-style smooth caret (spikespaz/vscode-smoothtype: `.cursor { transition: all }`)
+   caret glides to its new position as you type */
+.smooth-caret .cm-cursor {
+  transition: all 90ms ease-out;
+}
+.smooth-caret .cm-cursorLayer {
+  animation: cc-caret-blink 1.2s ease-in-out infinite !important;
+}
+@keyframes cc-caret-blink {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  60%,
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* CodeMirror fills its pane; selectable text inside editor/terminal */
+.cm-editor {
+  height: 100%;
+}
+.cm-editor,
+.xterm {
+  user-select: text;
+  cursor: auto;
+}
